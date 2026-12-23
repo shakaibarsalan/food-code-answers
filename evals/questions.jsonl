@@ -1,0 +1,144 @@
+{"id": "q001", "split": "dev", "edition": "2026", "question": "What temperature does chicken have to reach?", "rules": ["3-401.11(A)(3)"], "facts": [["165"]], "yes": null}
+{"id": "q002", "split": "test", "edition": "2026", "question": "how hot do burgers need to be cooked", "rules": ["3-401.11(A)(2)"], "facts": [["155"]], "yes": null}
+{"id": "q003", "split": "test", "edition": "2022", "question": "cooking temp for a salmon fillet?", "rules": ["3-401.11(A)(1)"], "facts": [["145"]], "yes": null}
+{"id": "q004", "split": "test", "edition": "2026", "question": "Can I serve a steak rare without putting a warning on the menu?", "rules": ["3-401.11(C)"], "facts": [["145"]], "yes": true}
+{"id": "q005", "split": "test", "edition": "2022", "question": "We cook beef roasts low and slow at 135F. How long do they have to stay at that temperature?", "rules": ["3-401.11(B)(1)"], "facts": [["36"]], "yes": null}
+{"id": "q006", "split": "dev", "edition": "2022", "question": "If my roast hits 147 F, how long must it hold there?", "rules": ["3-401.11(B)(1)"], "facts": [["134"], ["second"]], "yes": null}
+{"id": "q007", "split": "dev", "edition": "2026", "question": "what temp do I reheat yesterday's soup to before it goes on the steam table", "rules": ["3-403.11(A)"], "facts": [["165"]], "yes": null}
+{"id": "q008", "split": "dev", "edition": "2026", "question": "how fast does leftover food have to get hot again for the buffet", "rules": ["3-403.11(D)"], "facts": [["2 hours", "two hours"]], "yes": null}
+{"id": "q009", "split": "test", "edition": "2026", "question": "cooking raw chicken in the microwave, what temperature and what else do I have to do", "rules": ["3-401.12"], "facts": [["165"]], "yes": null}
+{"id": "q010", "split": "dev", "edition": "2026", "question": "green beans going straight into the hot well, how hot do they get cooked first", "rules": ["3-401.13"], "facts": [["135"]], "yes": null}
+{"id": "q011", "split": "dev", "edition": "2026", "question": "How cold does the walk-in have to keep cooked rice?", "rules": ["3-501.16(A)(2)"], "facts": [["41"]], "yes": null}
+{"id": "q012", "split": "test", "edition": "2026", "question": "minimum temp for food on a hot buffet", "rules": ["3-501.16(A)(1)"], "facts": [["135"]], "yes": null}
+{"id": "q013", "split": "test", "edition": "2026", "question": "how quickly do I need to cool down a big pot of chili", "rules": ["3-501.14(A)"], "facts": [["70"], ["41"]], "yes": null}
+{"id": "q014", "split": "test", "edition": "2022", "question": "Can I leave frozen chicken on the counter overnight to thaw?", "rules": ["3-501.13"], "facts": [], "yes": false}
+{"id": "q015", "split": "test", "edition": "2026", "question": "thawing shrimp under the tap, how warm can the water be?", "rules": ["3-501.13(B)"], "facts": [["70"]], "yes": null}
+{"id": "q016", "split": "test", "edition": "2026", "question": "We opened a pack of deli ham. How many days can we keep it in the cooler?", "rules": ["3-501.17(A)", "3-501.17(B)"], "facts": [["7", "seven"]], "yes": null}
+{"id": "q017", "split": "test", "edition": "2026", "question": "How long can leftover chili stay in the fridge before I have to throw it out?", "rules": ["3-501.17(A)", "3-501.18(A)"], "facts": [["7", "seven"]], "yes": null}
+{"id": "q018", "split": "test", "edition": "2026", "question": "Can pizza sit on the counter with no heat lamp? For how long?", "rules": ["3-501.19(B)"], "facts": [["4 hours", "four hours"]], "yes": true}
+{"id": "q019", "split": "dev", "edition": "2026", "question": "cold sandwiches out of the fridge for six hours, is there a way to do that legally", "rules": ["3-501.19(C)"], "facts": [["70"]], "yes": true}
+{"id": "q020", "split": "dev", "edition": "2026", "question": "How long do I have to freeze fish before I can serve it as sushi?", "rules": ["3-402.11(A)"], "facts": [["7 days", "seven days", "168 hours", "15 hours"]], "yes": null}
+{"id": "q021", "split": "test", "edition": "2026", "question": "Does tuna have to be frozen first if we serve it raw?", "rules": ["3-402.11(B)"], "facts": [], "yes": false}
+{"id": "q022", "split": "test", "edition": "2026", "question": "Can I make Caesar dressing with raw eggs?", "rules": ["3-302.13"], "facts": [], "yes": null}
+{"id": "q023", "split": "dev", "edition": "2022", "question": "what temperature should the truck be at when shell eggs are delivered", "rules": ["3-202.11(C)"], "facts": [["45"]], "yes": null}
+{"id": "q024", "split": "test", "edition": "2026", "question": "Can I use a badly dented can of tomatoes?", "rules": ["3-202.15"], "facts": [], "yes": null}
+{"id": "q025", "split": "test", "edition": "2026", "question": "How long do I keep the tags from oyster bags?", "rules": ["3-203.12(B)"], "facts": [["90"]], "yes": null}
+{"id": "q026", "split": "test", "edition": "2026", "question": "My aunt makes pickles at home, can I sell them in my restaurant?", "rules": ["3-201.11(B)", "3-201.12"], "facts": [], "yes": false}
+{"id": "q027", "split": "test", "edition": "2022", "question": "a guy offered me mushrooms he picked in the woods. ok to buy?", "rules": ["3-201.16"], "facts": [], "yes": false}
+{"id": "q028", "split": "test", "edition": "2026", "question": "A customer shot a deer and wants us to serve it. Can we?", "rules": ["3-201.17"], "facts": [], "yes": false}
+{"id": "q029", "split": "test", "edition": "2026", "question": "Can raw chicken go on the shelf above the lettuce?", "rules": ["3-302.11(A)(1)"], "facts": [], "yes": false}
+{"id": "q030", "split": "test", "edition": "2026", "question": "How high off the floor does food need to be stored?", "rules": ["3-305.11(A)(3)"], "facts": [["6 inches", "six inches"]], "yes": null}
+{"id": "q031", "split": "dev", "edition": "2026", "question": "we're out of space, can I keep boxes of chips in the restroom?", "rules": ["3-305.12"], "facts": [], "yes": false}
+{"id": "q032", "split": "test", "edition": "2022", "question": "Do I have to write a label on the bin I keep flour in?", "rules": ["3-302.12"], "facts": [], "yes": true}
+{"id": "q033", "split": "test", "edition": "2026", "question": "do avocados need washing if I'm not serving the skin", "rules": ["3-302.15"], "facts": [], "yes": true}
+{"id": "q034", "split": "test", "edition": "2026", "question": "Can I put the ice that was chilling the beer bottles in a customer's drink?", "rules": ["3-303.11"], "facts": [], "yes": false}
+{"id": "q035", "split": "test", "edition": "2026", "question": "Table 4 didn't touch their bread basket. Can I give it to the next table?", "rules": ["3-306.14(A)"], "facts": [], "yes": false}
+{"id": "q036", "split": "test", "edition": "2022", "question": "Can we put unopened cracker packets from one table back out for another?", "rules": ["3-306.14(B)"], "facts": [], "yes": true}
+{"id": "q037", "split": "dev", "edition": "2026", "question": "Do we need a sneeze guard over the salad bar?", "rules": ["3-306.11"], "facts": [], "yes": null}
+{"id": "q038", "split": "test", "edition": "2026", "question": "Can the chef taste the sauce with the same spoon twice?", "rules": ["3-301.12"], "facts": [], "yes": false}
+{"id": "q039", "split": "test", "edition": "2026", "question": "is it ok to put lettuce on a sandwich with bare hands", "rules": ["3-301.11(B)"], "facts": [], "yes": false}
+{"id": "q040", "split": "test", "edition": "2022", "question": "do i need to change gloves after touching raw chicken", "rules": ["3-304.15(A)"], "facts": [], "yes": true}
+{"id": "q041", "split": "test", "edition": "2026", "question": "where should wiping cloths be kept between uses", "rules": ["3-304.14(B)"], "facts": [], "yes": null}
+{"id": "q042", "split": "test", "edition": "2026", "question": "Where do I leave the ice scoop when nobody is using it?", "rules": ["3-304.12"], "facts": [], "yes": null}
+{"id": "q043", "split": "test", "edition": "2026", "question": "We sell raw oysters. What does the menu have to say?", "rules": ["3-603.11"], "facts": [["raw", "undercooked"]], "yes": null}
+{"id": "q044", "split": "test", "edition": "2026", "question": "what has to be on the label of sandwiches we wrap and put in the grab and go fridge", "rules": ["3-602.11(B)"], "facts": [["allergen"]], "yes": null}
+{"id": "q045", "split": "test", "edition": "2026", "question": "How do I tell customers about allergens in food that isn't packaged?", "rules": ["3-602.11", "3-602.12(C)"], "facts": [["written", "writing"]], "yes": null}
+{"id": "q046", "split": "dev", "edition": "2022", "question": "Can a nursing home serve raw bean sprouts?", "rules": ["3-801.11(C)"], "facts": [], "yes": false}
+{"id": "q047", "split": "dev", "edition": "2026", "question": "Is sesame one of the allergens I have to declare?", "rules": ["1-201.10\"Major Food Allergen\""], "facts": [["sesame"]], "yes": true}
+{"id": "q048", "split": "test", "edition": "2026", "question": "Do sliced tomatoes count as food that needs temperature control?", "rules": ["1-201.10\"Time/temperature control for safety food\""], "facts": [], "yes": true}
+{"id": "q049", "split": "dev", "edition": "2026", "question": "How long do I have to wash my hands for?", "rules": ["2-301.12(A)", "2-301.12(B)"], "facts": [["20"]], "yes": null}
+{"id": "q050", "split": "dev", "edition": "2026", "question": "When exactly does a cook have to wash their hands?", "rules": ["2-301.14"], "facts": [], "yes": null}
+{"id": "q051", "split": "dev", "edition": "2022", "question": "Can we wash hands in the prep sink if the hand sink is busy?", "rules": ["2-301.15"], "facts": [], "yes": false}
+{"id": "q052", "split": "test", "edition": "2026", "question": "can staff use hand sanitizer instead of washing", "rules": ["2-301.16"], "facts": [], "yes": false}
+{"id": "q053", "split": "test", "edition": "2026", "question": "Are fake nails allowed in the kitchen?", "rules": ["2-302.11(B)"], "facts": [], "yes": null}
+{"id": "q054", "split": "dev", "edition": "2026", "question": "can i wear my wedding ring while cooking", "rules": ["2-303.11"], "facts": [], "yes": true}
+{"id": "q055", "split": "test", "edition": "2026", "question": "Can I keep a coffee next to me on the line?", "rules": ["2-401.11(B)"], "facts": [], "yes": true}
+{"id": "q056", "split": "dev", "edition": "2026", "question": "My cook keeps sneezing and has a runny nose. Can he handle food?", "rules": ["2-401.12"], "facts": [], "yes": false}
+{"id": "q057", "split": "test", "edition": "2022", "question": "do I need a hairnet", "rules": ["2-402.11(A)"], "facts": [], "yes": null}
+{"id": "q058", "split": "test", "edition": "2026", "question": "An employee has diarrhea. Can they work today?", "rules": ["2-201.12(A)"], "facts": [], "yes": false}
+{"id": "q059", "split": "test", "edition": "2026", "question": "Worker had norovirus but feels fine now. When can she come back?", "rules": ["2-201.13(D)"], "facts": [["48"]], "yes": null}
+{"id": "q060", "split": "test", "edition": "2022", "question": "someone threw up last night but is better this morning, when can they work again", "rules": ["2-201.13(A)"], "facts": [["24"]], "yes": null}
+{"id": "q061", "split": "test", "edition": "2026", "question": "which illnesses does my staff have to tell me about", "rules": ["2-201.11(A)(2)"], "facts": [["norovirus"], ["hepatitis"], ["salmonella"], ["shigella"]], "yes": null}
+{"id": "q062", "split": "dev", "edition": "2026", "question": "Cook cut his finger. What does he have to wear?", "rules": ["2-401.13", "2-201.11(A)(1)(e)", "2-201.12(I)"], "facts": [["glove"]], "yes": null}
+{"id": "q063", "split": "test", "edition": "2026", "question": "A customer just vomited in the dining room. What do we need to have in place?", "rules": ["2-502.11"], "facts": [["procedure"]], "yes": null}
+{"id": "q064", "split": "dev", "edition": "2026", "question": "Does a restaurant need a certified food protection manager?", "rules": ["2-102.12"], "facts": [], "yes": true}
+{"id": "q065", "split": "test", "edition": "2022", "question": "Does somebody have to be in charge every hour we're open?", "rules": ["2-101.11"], "facts": [], "yes": true}
+{"id": "q066", "split": "test", "edition": "2026", "question": "how many compartments does the dish sink need", "rules": ["4-301.12(A)"], "facts": [["3", "three"]], "yes": null}
+{"id": "q067", "split": "test", "edition": "2022", "question": "What strength should the bleach sanitizer be?", "rules": ["4-501.114(A)"], "facts": [["50", "25", "100"]], "yes": null}
+{"id": "q068", "split": "test", "edition": "2026", "question": "how strong does quat sanitizer have to be", "rules": ["4-501.114(C)"], "facts": [["label"]], "yes": null}
+{"id": "q069", "split": "test", "edition": "2026", "question": "How long do dishes have to sit in the sanitizer?", "rules": ["4-703.11(C)"], "facts": [["30 seconds", "7 seconds", "10 seconds"]], "yes": null}
+{"id": "q070", "split": "test", "edition": "2026", "question": "we sanitize pots in hot water in the sink, no chemicals. how hot?", "rules": ["4-501.111"], "facts": [["171"]], "yes": null}
+{"id": "q071", "split": "test", "edition": "2022", "question": "What temperature should the wash water in the three compartment sink be?", "rules": ["4-501.19"], "facts": [["110"]], "yes": null}
+{"id": "q072", "split": "dev", "edition": "2026", "question": "final rinse temperature on a high temp dishwasher", "rules": ["4-501.112(A)"], "facts": [["180", "165", "194"]], "yes": null}
+{"id": "q073", "split": "test", "edition": "2026", "question": "How often do we have to clean the meat slicer if it's used all day at room temp?", "rules": ["4-602.11(C)"], "facts": [["4 hours", "four hours"]], "yes": null}
+{"id": "q074", "split": "test", "edition": "2026", "question": "can we dry plates with a towel", "rules": ["4-901.11"], "facts": [], "yes": false}
+{"id": "q075", "split": "test", "edition": "2022", "question": "Is a wooden cutting board allowed?", "rules": ["4-101.17(B)"], "facts": [["maple"]], "yes": true}
+{"id": "q076", "split": "test", "edition": "2026", "question": "can I use a cast iron pan", "rules": ["4-101.12"], "facts": [], "yes": true}
+{"id": "q077", "split": "test", "edition": "2026", "question": "How accurate does my probe thermometer need to be?", "rules": ["4-203.11"], "facts": [["2°F", "±2", "1°C"]], "yes": null}
+{"id": "q078", "split": "test", "edition": "2022", "question": "what kind of thermometer do I need for thin burger patties", "rules": ["4-302.12(B)"], "facts": [["small", "thin"]], "yes": null}
+{"id": "q079", "split": "dev", "edition": "2026", "question": "do I need test strips for the sanitizer bucket", "rules": ["4-302.14"], "facts": [], "yes": true}
+{"id": "q080", "split": "test", "edition": "2026", "question": "My cutting boards are all scratched up. Do I have to replace them?", "rules": ["4-501.12"], "facts": [], "yes": null}
+{"id": "q081", "split": "dev", "edition": "2026", "question": "can I use a sponge to wipe down the prep table", "rules": ["4-101.16"], "facts": [], "yes": false}
+{"id": "q082", "split": "test", "edition": "2026", "question": "Can we wash and reuse disposable foil pans?", "rules": ["4-502.13(A)"], "facts": [], "yes": false}
+{"id": "q083", "split": "test", "edition": "2026", "question": "how often should the microwave be cleaned", "rules": ["4-602.12"], "facts": [["24 hours"]], "yes": null}
+{"id": "q084", "split": "dev", "edition": "2026", "question": "How far off the ground does a floor-standing fryer have to be?", "rules": ["4-402.12(A)"], "facts": [["6 inch", "six inch", "6-inch"]], "yes": null}
+{"id": "q085", "split": "test", "edition": "2026", "question": "how hot does the water at the hand sink have to get", "rules": ["5-202.12(A)"], "facts": [["85"]], "yes": null}
+{"id": "q086", "split": "test", "edition": "2026", "question": "Can I dump leftover coffee in the hand washing sink?", "rules": ["5-205.11(B)"], "facts": [], "yes": false}
+{"id": "q087", "split": "test", "edition": "2022", "question": "where are we supposed to pour out the mop bucket", "rules": ["5-203.13"], "facts": [], "yes": null}
+{"id": "q088", "split": "test", "edition": "2026", "question": "how big does the gap between the faucet and the sink rim have to be", "rules": ["5-202.13"], "facts": [["1 inch", "one inch", "twice"]], "yes": null}
+{"id": "q089", "split": "test", "edition": "2026", "question": "do dumpsters need to have a lid", "rules": ["5-501.15", "5-501.113"], "facts": [], "yes": true}
+{"id": "q090", "split": "dev", "edition": "2026", "question": "City just issued a boil water notice. Can I stay open?", "rules": ["8-404.11", "5-104.12"], "facts": [], "yes": null}
+{"id": "q091", "split": "test", "edition": "2026", "question": "Do light bulbs over the prep line need a cover?", "rules": ["6-202.11"], "facts": [], "yes": true}
+{"id": "q092", "split": "dev", "edition": "2026", "question": "how bright does the light over the cutting board need to be", "rules": ["6-303.11(C)"], "facts": [["50", "540"]], "yes": null}
+{"id": "q093", "split": "test", "edition": "2022", "question": "does the bathroom door have to close by itself", "rules": ["6-202.14"], "facts": [], "yes": true}
+{"id": "q094", "split": "test", "edition": "2026", "question": "Can I put a cloth towel by the hand sink for everyone to use?", "rules": ["6-301.12"], "facts": [], "yes": false}
+{"id": "q095", "split": "dev", "edition": "2026", "question": "Do we have to put up a sign telling staff to wash their hands?", "rules": ["6-301.14"], "facts": [], "yes": true}
+{"id": "q096", "split": "test", "edition": "2026", "question": "where should a wet mop go after we use it", "rules": ["6-501.16"], "facts": [], "yes": null}
+{"id": "q097", "split": "test", "edition": "2026", "question": "We found mouse droppings. What does the code expect us to do?", "rules": ["6-501.111"], "facts": [], "yes": null}
+{"id": "q098", "split": "dev", "edition": "2026", "question": "Can customers bring pet dogs onto our patio?", "rules": ["6-501.115"], "facts": [], "yes": true}
+{"id": "q099", "split": "dev", "edition": "2022", "question": "Is a guide dog allowed in the dining room?", "rules": ["6-501.115(B)"], "facts": [], "yes": true}
+{"id": "q100", "split": "dev", "edition": "2026", "question": "Can we prop the back door open for air? There's no screen on it.", "rules": ["6-202.15"], "facts": [], "yes": false}
+{"id": "q101", "split": "test", "edition": "2026", "question": "can i have carpet in the kitchen", "rules": ["6-201.14"], "facts": [], "yes": false}
+{"id": "q102", "split": "dev", "edition": "2026", "question": "Where can employees keep their coats and bags?", "rules": ["6-403.11", "7-209.11", "6-305.11"], "facts": [], "yes": null}
+{"id": "q103", "split": "test", "edition": "2022", "question": "I want to run a catering business out of my home kitchen. Allowed?", "rules": ["6-202.111"], "facts": [], "yes": false}
+{"id": "q104", "split": "dev", "edition": "2026", "question": "Can we keep bleach on the shelf above the prep counter?", "rules": ["7-201.11"], "facts": [], "yes": false}
+{"id": "q105", "split": "test", "edition": "2026", "question": "Do spray bottles with cleaner in them need a label?", "rules": ["7-102.11"], "facts": [], "yes": true}
+{"id": "q106", "split": "dev", "edition": "2026", "question": "can i put loose rat poison pellets behind the freezer", "rules": ["7-206.12"], "facts": [], "yes": false}
+{"id": "q107", "split": "dev", "edition": "2026", "question": "A cook needs to keep insulin in our fridge. How?", "rules": ["7-207.12"], "facts": [], "yes": null}
+{"id": "q108", "split": "test", "edition": "2022", "question": "Can I keep rice in a bucket that used to have detergent in it?", "rules": ["7-203.11"], "facts": [], "yes": false}
+{"id": "q109", "split": "test", "edition": "2026", "question": "the power is out, do I have to close", "rules": ["8-404.11"], "facts": [], "yes": true}
+{"id": "q110", "split": "test", "edition": "2026", "question": "Do I need a permit before I open?", "rules": ["8-301.11"], "facts": [], "yes": true}
+{"id": "q111", "split": "test", "edition": "2022", "question": "I'm buying a restaurant. Does the old owner's permit transfer to me?", "rules": ["8-304.20"], "facts": [], "yes": false}
+{"id": "q112", "split": "test", "edition": "2026", "question": "How often will the inspector come?", "rules": ["8-401.10"], "facts": [["6 months", "six months"]], "yes": null}
+{"id": "q113", "split": "test", "edition": "2026", "question": "How early do I have to send in my permit application before opening?", "rules": ["8-302.11"], "facts": [["30"]], "yes": null}
+{"id": "q114", "split": "test", "edition": "2026", "question": "Do I need a HACCP plan to vacuum pack raw meat?", "rules": ["3-502.12", "8-201.13"], "facts": [["HACCP"]], "yes": null}
+{"id": "q115", "split": "test", "edition": "2022", "question": "We want to cure our own bacon. Do we need special permission?", "rules": ["3-502.11"], "facts": [["variance"]], "yes": true}
+{"id": "q116", "split": "test", "edition": "2026", "question": "can I say no to the health inspector coming in", "rules": ["8-402.11", "8-402.20"], "facts": [], "yes": false}
+{"id": "q117", "split": "test", "edition": "2022", "question": "A cook wears a medical alert bracelet. Is that allowed while preparing food?", "rules": ["2-303.11"], "facts": [], "yes": false}
+{"id": "q118", "split": "test", "edition": "2026", "question": "A cook wears a medical alert bracelet. Is that allowed while preparing food?", "rules": ["2-303.11(C)"], "facts": [], "yes": true}
+{"id": "q119", "split": "test", "edition": "2026", "question": "Can staff wear two pairs of gloves and just change the outer one?", "rules": ["3-304.15(B)"], "facts": [], "yes": true}
+{"id": "q120", "split": "dev", "edition": "2022", "question": "Does the men's restroom need a covered trash can?", "rules": ["5-501.17"], "facts": [["female", "women"]], "yes": false}
+{"id": "q121", "split": "dev", "edition": "2026", "question": "Does the men's restroom need a covered trash can?", "rules": ["5-501.17"], "facts": [["covered"]], "yes": true}
+{"id": "q122", "split": "dev", "edition": "2022-amended", "question": "Do I need a written food safety management system?", "rules": ["8-201.15"], "facts": [["written"], ["4 years", "four years"]], "yes": true}
+{"id": "q123", "split": "test", "edition": "2026", "question": "how deep can the pan be when I cool rice in the fridge uncovered", "rules": ["3-501.15(A)"], "facts": [["2 inches", "two inches"]], "yes": null}
+{"id": "q124", "split": "test", "edition": "2026", "question": "Do I need a written policy about sick employees?", "rules": ["2-501.11"], "facts": [["written"]], "yes": true}
+{"id": "q125", "split": "dev", "edition": "2022-amended", "question": "What is disinfectant for, and when do we have to use it instead of sanitizer?", "rules": ["4-1001.11", "4-1002.11", "1-201.10\"Disinfection\""], "facts": [], "yes": null}
+{"id": "q126", "split": "dev", "edition": "2022-amended", "question": "how long after finishing antibiotics can someone with shigella be tested to come back", "rules": ["2-201.13(E)"], "facts": [["48"]], "yes": null}
+{"id": "q127", "split": "test", "edition": "2022", "question": "What are the steps for cleaning up vomit, do we need written procedures?", "rules": ["2-501.11"], "facts": [["written", "procedure"]], "yes": null}
+{"id": "q128", "split": "test", "edition": "2022-amended", "question": "A customer brings their own container to refill with soup. Can we do it?", "rules": ["3-304.17"], "facts": [], "yes": true}
+{"id": "q129", "split": "dev", "edition": "2026", "question": "How much do I have to pay a dishwasher per hour?", "rules": [], "facts": [], "yes": null}
+{"id": "q130", "split": "test", "edition": "2026", "question": "How much does a restaurant permit cost?", "rules": [], "facts": [], "yes": null}
+{"id": "q131", "split": "test", "edition": "2026", "question": "What score do I need to pass a health inspection?", "rules": [], "facts": [], "yes": null}
+{"id": "q132", "split": "test", "edition": "2026", "question": "How often should I change the oil in the deep fryer?", "rules": [], "facts": [], "yes": null}
+{"id": "q133", "split": "test", "edition": "2022", "question": "What colour cutting board should I use for raw fish?", "rules": [], "facts": [], "yes": null}
+{"id": "q134", "split": "test", "edition": "2026", "question": "How much liability insurance does a food truck need?", "rules": [], "facts": [], "yes": null}
+{"id": "q135", "split": "dev", "edition": "2026", "question": "Can a 16 year old use the meat slicer?", "rules": [], "facts": [], "yes": null}
+{"id": "q136", "split": "test", "edition": "2026", "question": "How many fire extinguishers does a kitchen need?", "rules": [], "facts": [], "yes": null}
+{"id": "q137", "split": "test", "edition": "2022", "question": "do menus have to show calories", "rules": [], "facts": [], "yes": null}
+{"id": "q138", "split": "test", "edition": "2026", "question": "How long can uncooked rice stay in the pantry?", "rules": [], "facts": [], "yes": null}
+{"id": "q139", "split": "test", "edition": "2026", "question": "What time do we have to stop serving alcohol?", "rules": [], "facts": [], "yes": null}
+{"id": "q140", "split": "test", "edition": "2026", "question": "How hot should a pizza oven be?", "rules": [], "facts": [], "yes": null}
+{"id": "q141", "split": "test", "edition": "2026", "question": "How many months can beef stay in the freezer?", "rules": [], "facts": [], "yes": null}
+{"id": "q142", "split": "dev", "edition": "2022", "question": "How long is a lunch break for kitchen staff?", "rules": [], "facts": [], "yes": null}
+{"id": "q143", "split": "test", "edition": "2026", "question": "do waiters have to wear a face mask", "rules": [], "facts": [], "yes": null}
+{"id": "q144", "split": "dev", "edition": "2026", "question": "Which brand of dishwasher should I buy?", "rules": [], "facts": [], "yes": null}

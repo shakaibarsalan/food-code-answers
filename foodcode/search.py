@@ -1,8 +1,9 @@
 """Find the passages that may hold the answer.
 
-Two searches run side by side. Vectors catch the meaning ("fridge" and "refrigerated equipment"), BM25
-catches the exact word ("shellstock"). Their rankings are merged by position, then a small model that
-reads question and passage together puts the best ones first.
+Two searches collect candidates. Vectors catch the meaning ("fridge" and "refrigerated equipment"), BM25
+catches the exact word ("shellstock"). A small model then reads the question next to each candidate and
+scores it. Its order is merged with the vector order, because on its own it drops a rule whose words are
+too far from the question: "rat poison pellets" is "rodent bait" in the Food Code.
 """
 
 import re
@@ -17,8 +18,10 @@ from .passages import Passage
 
 SECTION_NUMBER = re.compile(r"\b(\d-\d{3,4}\.\d{2,3})\b")
 COLUMNS = "id, edition, section, title, heading, labels, page, source, body, note, search_text"
-POOL = 30  # taken from each search before merging
-RRF = 60
+POOL = 30  # taken from each search, and again after merging: reranking is the slow part
+RRF = 60  # the usual constant for merging long rankings
+RRF_TOP = 5  # smaller, so first place counts for more in the final order
+READ = 8  # passages handed to the model
 
 VECTOR = f"""
 SELECT {COLUMNS}, embedding <=> %(vector)s AS score
@@ -88,8 +91,9 @@ def prepare(connection: psycopg.Connection) -> None:
     register_vector(connection)
 
 
-def load(connection: psycopg.Connection, passages: list[Passage], embedder: Embedder) -> int:
+def load(connection: psycopg.Connection, passages: list[Passage], embedder: Embedder, extra=()) -> int:
     """Replace the index in one transaction, so a reader sees the old one or the new one, never half."""
+    passages = [*passages, *extra]
     from .source import ROOT
 
     connection.execute((ROOT / "foodcode" / "schema.sql").read_text())
@@ -154,30 +158,30 @@ class Search:
         return self._query(sql + " ORDER BY id LIMIT %(limit)s", 6, numbers=numbers, edition=edition)
 
     @staticmethod
-    def merge(rankings: dict[str, list[Hit]]) -> list[Hit]:
+    def merge(rankings: dict[str, list[Hit]], constant: int = RRF) -> list[Hit]:
+        """Reciprocal rank fusion: a passage scores by its place in each list, not by raw scores."""
         merged: dict[str, Hit] = {}
+        scores: dict[str, float] = {}
         for name, hits in rankings.items():
             for place, hit in enumerate(hits, start=1):
                 kept = merged.setdefault(hit.id, hit)
-                if not kept.found_by:
-                    kept.score = 0.0
-                kept.score += 1 / (RRF + place)
-                kept.found_by.append(name)
+                scores[hit.id] = scores.get(hit.id, 0.0) + 1 / (constant + place)
+                if name not in kept.found_by:
+                    kept.found_by.append(name)
+        for key, hit in merged.items():
+            hit.score = scores[key]
         return sorted(merged.values(), key=lambda h: (-h.score, h.id))
 
-    def __call__(self, question: str, edition: str, limit: int = 6) -> list[Hit]:
+    def __call__(self, question: str, edition: str, limit: int = READ) -> list[Hit]:
         named = self.by_number(question, edition)
-        hits = self.merge(
-            {"meaning": self.by_vector(question, edition), "words": self.by_words(question, edition)}
-        )
-        if self.reranker is not None:
-            hits = self.rerank(question, hits[:POOL])
+        meaning, words = self.by_vector(question, edition), self.by_words(question, edition)
+        hits = self.merge({"meaning": meaning, "words": words})
+        if self.reranker is not None and hits:
+            hits = self.merge({"reranker": self.rerank(question, hits[:POOL]), "meaning": meaning}, RRF_TOP)
         seen = {h.id for h in named}
         return (named + [h for h in hits if h.id not in seen])[: max(limit, len(named))]
 
     def rerank(self, question: str, hits: list[Hit]) -> list[Hit]:
-        for hit, score in zip(
-            hits, self.reranker.scores(question, [h.search_text for h in hits]), strict=True
-        ):
-            hit.score = float(score)
-        return sorted(hits, key=lambda h: (-h.score, h.id))
+        scores = self.reranker.scores(question, [h.search_text for h in hits])
+        order = sorted(range(len(hits)), key=lambda i: (-scores[i], hits[i].id))
+        return [hits[i] for i in order]

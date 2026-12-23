@@ -70,7 +70,19 @@ class Embedder(OnnxModel):
         first_token = self.run(texts)[:, 0]
         return first_token / np.linalg.norm(first_token, axis=1, keepdims=True)
 
-    def passages(self, texts: list[str], batch: int = 16) -> np.ndarray:
+    def passages(self, texts: list[str]) -> np.ndarray:
+        """Vectors for these texts. Ones seen before come from a file next to the model."""
+        store = MODEL_DIR / "vectors.npz"
+        known = dict(np.load(store)) if store.exists() else {}
+        keys = [hashlib.sha256(f"{self.sha256}{t}".encode()).hexdigest() for t in texts]
+        new = {k: t for k, t in zip(keys, texts, strict=True) if k not in known}
+        if new:
+            known.update(zip(new, self._embed(list(new.values())), strict=True))
+            store.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(store, **known)
+        return np.array([known[k] for k in keys])
+
+    def _embed(self, texts: list[str], batch: int = 16) -> np.ndarray:
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # similar lengths pad less
         out = np.zeros((len(texts), 384), dtype=np.float32)
         for start in range(0, len(order), batch):
