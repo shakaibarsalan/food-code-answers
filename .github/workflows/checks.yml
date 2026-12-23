@@ -1,0 +1,107 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: postgresql://foodcode:foodcode@127.0.0.1:5546/foodcode
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db: &db
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: foodcode
+          POSTGRES_PASSWORD: foodcode
+          POSTGRES_DB: foodcode
+        ports: ["5546:5432"]
+        options: --health-cmd "pg_isready -U foodcode" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - uses: actions/cache@v6
+        with: { path: data/models, key: "models-${{ hashFiles('foodcode/models.py') }}" }
+      - run: uv sync --frozen --all-extras
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: Replay the recorded answers and grade them again
+        run: uv run python -m evals.answers --split all --show --floor 0.85
+
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db: *db
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - uses: actions/cache@v6
+        with: { path: data/models, key: "models-${{ hashFiles('foodcode/models.py') }}" }
+      - run: uv sync --frozen
+      - name: Search quality on all questions, computed here and not replayed
+        run: uv run python -m evals.retrieval --split all --floor 0.88
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach
+      - name: Wait for the API, then search and look up a rule
+        run: |
+          for i in $(seq 1 60); do curl -sf localhost:8000/health && break; sleep 3; done
+          curl -sf "localhost:8000/search?q=how+cold+should+the+fridge+be" | grep -q "3-501.16"
+          curl -sf localhost:8000/ | grep -q "What does the Food Code say"
+          curl -sf "localhost:8000/rules/3-501.16(A)(2)" | grep -q "41°F"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/ask -H 'content-type: application/json' -d '{"question":"how cold should the fridge be"}')" = 503
+      - if: failure()
+        run: docker compose logs
+
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: tests
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - uses: actions/cache@v6
+        with: { path: data/models, key: "models-${{ hashFiles('foodcode/models.py') }}" }
+      - run: uv sync --frozen
+      - run: uv run python -m web.build
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Score the search that runs in the browser
+        working-directory: web
+        run: npm install --no-audit --no-fund && npm run check
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: web/dist }
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [tests, search, page]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
