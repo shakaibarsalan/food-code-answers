@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food code answers</title>
+<meta name="description" content="Ask a kitchen question and see the exact FDA Food Code rule that answers it, in the edition your state uses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='6' y='1' width='4' height='10' rx='2' fill='%23c4321c'/%3E%3Ccircle cx='8' cy='12' r='3' fill='%23c4321c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="name">Food code answers</p>
+  <nav><a href="#results">Test results</a> <a href="https://github.com/shakaibarsalan/food-code-answers">Code</a></nav>
+</header>
+
+<main>
+  <section class="ask">
+    <h1>What does the Food Code say?</h1>
+    <form id="form">
+      <label for="question">Your question</label>
+      <div class="row">
+        <input id="question" name="question" autocomplete="off" maxlength="400" placeholder="How long can cooked rice sit out?" required>
+        <button type="submit">Find the rule</button>
+      </div>
+      <fieldset>
+        <legend>Edition</legend>
+        <label><input type="radio" name="edition" value="2022"> 2022</label>
+        <label><input type="radio" name="edition" value="2022-amended"> 2022 with supplement</label>
+        <label><input type="radio" name="edition" value="2026" checked> 2026</label>
+        <a href="https://www.fda.gov/food/fda-food-code/adoption-fda-food-code-state-and-territorial-agencies-responsible-oversight-restaurants-andor-retail">Which one does my state use?</a>
+      </fieldset>
+    </form>
+    <div id="examples" class="examples" aria-label="Example questions"></div>
+  </section>
+
+  <section id="reply" class="reply" aria-live="polite" hidden>
+    <p id="asked" class="asked"></p>
+    <div id="answer"></div>
+    <div id="rules"></div>
+  </section>
+
+  <section id="results" class="results">
+    <h2>How often is it right?</h2>
+    <p id="score"></p>
+    <div class="filters" id="filters" role="group" aria-label="Show answers"></div>
+    <div class="scroll"><table id="table">
+      <thead><tr><th>Question</th><th>Answer</th><th>Rule cited</th><th>Result</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer>
+  <p>Rule text from the FDA Food Code, which is in the public domain. This is a software project, not legal advice and not an FDA site. Your local health department has the final word.</p>
+  <p>Made by <a href="https://shakaib.dev">Muhammad Shakaib Arsalan</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
