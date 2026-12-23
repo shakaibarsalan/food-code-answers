@@ -128,7 +128,7 @@ def test_passages_cover_every_paragraph_once(edition):
         assert set(covered) <= set(printed)
         body = "\n".join(p.text for p in cut if p.section == section.id)
         for p in section.paragraphs:
-            assert p.text in body, (section.id, p.label)
+            assert p.text in body or p.text.strip(".") == "Reserved", (section.id, p.label)
 
 
 def test_a_piece_repeats_the_sentence_it_depends_on():

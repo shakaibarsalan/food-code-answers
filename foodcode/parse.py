@@ -6,7 +6,7 @@ the plain text, where "3-501.16" at the start of a line may be a heading or half
 """
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pdfplumber
 
@@ -15,7 +15,7 @@ from .source import DOCUMENTS, download
 SECTION = re.compile(r"^(\d-\d{3,4}\.\d{2,3})\s+(\S.*)$")
 GROUP = re.compile(r"^(\d{1,2}-\d{1,4})\s+(\S.*)$")
 LABEL_TEXT = r"[A-Z]{1,2}|\d{1,2}|[a-z]|i{1,3}|iv|vi{0,3}"
-LABEL = re.compile(r"^\(([A-Z]{1,2}|\d{1,2}|[a-z]{1,4})\)\s*(?=[A-Z0-9*\"“‘<≥])")
+LABEL = re.compile(r"^\( ?([A-Z]{1,2}|\d{1,2}|[a-z]{1,4})\)\s*(?=[A-Z0-9*\"“‘<≥])")
 DEFINITION = re.compile(r"^[\"“](.+?)[\"”]\s+(?:\([A-Z]+\) )?(?:means|has the meaning|is the|includes)\b")
 PLAIN_TITLES = {"Food Safety Management System", "Reduced Oxygen Packaging"}  # printed without bold
 PAGE_FURNITURE = re.compile(
@@ -230,6 +230,7 @@ MISPRINTS = {
     "2201.12(": "2-201.12(",
     "TIME/TEMPERATURE CONTROL FOR SAFETY FOOD": "time/temperature control for safety food",
     "TCS FOOD": "TCS food",
+    "1) When both the dealer and harvester": "(1) When both the dealer and harvester",
 }
 
 
@@ -248,6 +249,42 @@ def read_lines(name: str) -> list[Line]:
             for n in range(doc.first_page, doc.last_page)
             for line in _lines(pdf.pages[n], n + 1, ruled_tables=not name.endswith("supplement"))
         ]
+
+
+NEXT = {"i": "ii", "ii": "iii", "iii": "iv", "iv": "v"}
+
+
+def _split_inline(paragraph: Paragraph) -> list[Paragraph]:
+    """Some lists are printed inside the line: "shall: (1) be cleaned; and (2) be dried"."""
+    done, rest = [], paragraph
+    while True:
+        path = rest.path
+        if not path or not re.fullmatch(LABEL_TEXT, path[-1]):
+            break
+        last = path[-1]
+        after = (
+            NEXT.get(last)
+            if len(path) > 3
+            else (str(int(last) + 1) if last.isdigit() else chr(ord(last[0]) + 1))
+        )
+        child = {1: "1", 2: "a", 3: "i"}.get(len(path))
+        found = None
+        for label, new in ((child, [*path, child]), (after, [*path[:-1], after])):
+            if label is None:
+                continue
+            start = r"(?<=:) " if label == child else r"(?<=[;,.\]]) (?:(?:and|or) )?"
+            match = re.search(rf"({start})(?:\({label}\) )+(?=[^\s–-])", rest.text)
+            if match and (found is None or match.start() < found[0].start()):
+                found = match, new
+        if found is None:
+            break
+        match, new = found
+        joining = match[1].strip()
+        head = f"{rest.text[: match.start()]} {joining}".strip()
+        tail = rest.text[match.end() :].strip()
+        done.append(replace(rest, text=head))
+        rest = replace(rest, path=new, text=tail[:1].upper() + tail[1:], caption="")
+    return [*done, rest]
 
 
 def parse(name: str, lines: list[Line] | None = None) -> list[Section]:
@@ -289,12 +326,17 @@ def parse(name: str, lines: list[Line] | None = None) -> list[Section]:
                 current = Section(name, "1-201.10", "", "", line.page)
                 sections.append(current)
             continue
+        if margin_note and previous_row and not line.bold and not line.italic:
+            current.paragraphs[-1].text += f"\n{line.text}"  # a note under a table
+            continue
         if (line.bold and line.italic and not line.row) or margin_note:
             if supplement and defining:
                 continue  # the rest of the instruction
             if supplement and current is None:
                 continue
             caption = f"{caption} {line.text}".strip()
+            if re.search(r"parts:$", caption, re.I):  # the list of parts that opens a chapter
+                caption = ""
             continue
         if current is None:
             continue
@@ -321,7 +363,7 @@ def parse(name: str, lines: list[Line] | None = None) -> list[Section]:
             path = paragraphs[-1].path if paragraphs else []
             level = _level(label[1], path)
             if _follows(label[1], level, path) or (supplement and level <= len(path)):
-                text = re.sub(r"^\(\w+\)\s*", "", line.text)
+                text = re.sub(r"^\( ?\w+\)\s*", "", line.text)
                 parent = path[:level] if len(path) >= level else []
                 paragraphs.append(Paragraph([*parent, label[1]], text, line.page, caption, line.capital))
                 caption, previous_row = "", line.row
@@ -336,6 +378,14 @@ def parse(name: str, lines: list[Line] | None = None) -> list[Section]:
         section.title = re.sub(r"\b[A-Z]{5,}\b(?! Plan)", lambda m: m[0].capitalize(), section.title)
         for paragraph in section.paragraphs:
             paragraph.text = re.sub(r"\b[A-Z]{5,}\b", lambda m: _lower(m[0]), paragraph.text)
+            paragraph.text = re.sub(r"(?<=[;,.])(Pf|P)$", r" [\1]", paragraph.text)
             if paragraph.text and paragraph.capital:
                 paragraph.text = paragraph.text[:1].upper() + paragraph.text[1:]
+        printed = {p.label for p in section.paragraphs}
+        split = []
+        for paragraph in section.paragraphs:
+            parts = _split_inline(paragraph)
+            clash = any(p.label in printed for p in parts[1:])
+            split += [paragraph] if clash else parts
+        section.paragraphs = split
     return sections

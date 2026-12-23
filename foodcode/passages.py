@@ -50,6 +50,8 @@ def _write(paragraph: Paragraph) -> str:
     caption = f"{paragraph.caption}: " if paragraph.caption else ""
     if not paragraph.path:
         return caption + paragraph.text
+    if not paragraph.text:  # a defined term with its meaning split into (1), (2)
+        return f"{paragraph.path[-1]}:"
     label = f"({paragraph.path[-1]}) " if paragraph.label.endswith(")") else ""
     return f"{'  ' * (len(paragraph.path) - 1)}{caption}{label}{paragraph.text}".rstrip()
 
@@ -148,4 +150,5 @@ def load(edition: str) -> list[Section]:
 
 def all_passages(editions=tuple(EDITIONS)) -> list[Passage]:
     slips = json.loads((ROOT / "data" / "known_slips.json").read_text(encoding="utf-8"))
-    return [p for edition in editions for section in load(edition) for p in cut(section, slips)]
+    cuts = [p for edition in editions for section in load(edition) for p in cut(section, slips)]
+    return [p for p in cuts if p.text.strip(".") != "Reserved"]  # numbered, but nothing to say yet
