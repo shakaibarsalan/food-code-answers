@@ -99,11 +99,11 @@ def test_a_person_does_not_wait_for_a_rate_limit(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test")
     calls = []
 
-    def busy(url, **options):
+    def busy(client, url, **options):
         calls.append(options["timeout"])
         return httpx.Response(429, text='{"retryDelay": "41s"}')
 
-    monkeypatch.setattr("foodcode.llm.httpx.post", busy)
+    monkeypatch.setattr(httpx.Client, "post", busy)
     started = time.perf_counter()
     with pytest.raises(RuntimeError, match="did not answer: 429"):
         ChatModel("gemini/some-model", patience=20).ask([], {})

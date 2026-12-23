@@ -43,6 +43,7 @@ class ChatModel:
         self.name, self.patience = name, patience
         self.provider, self.model = name.split("/", 1)
         self.live = live
+        self.http = httpx.Client()  # one connection, kept open between questions
         self.file = recordings / f"{name.replace('/', '_')}.jsonl" if recordings else None
         self.known: dict[str, dict] = {}
         if self.file and self.file.exists():
@@ -91,7 +92,9 @@ class ChatModel:
                 break
             limit = min(90, end - start)
             try:
-                response = httpx.post(f"{base}/chat/completions", headers=headers, json=body, timeout=limit)
+                response = self.http.post(
+                    f"{base}/chat/completions", headers=headers, json=body, timeout=limit
+                )
             except httpx.TransportError as error:
                 problem = type(error).__name__
                 time.sleep(max(0, min(2 * (attempt + 1), end - time.perf_counter())))
