@@ -34,10 +34,13 @@ class Reply:
 
 
 class ChatModel:
-    """name is "provider/model", for example "groq/qwen/qwen3.8-27b"."""
+    """name is "provider/model", for example "groq/qwen/qwen3.8-27b".
 
-    def __init__(self, name: str, recordings: Path | None = None, live: bool = True):
-        self.name = name
+    patience is how many seconds to keep trying. A test run can sit out a rate limit, a person can't.
+    """
+
+    def __init__(self, name: str, recordings: Path | None = None, live: bool = True, patience: float = 600):
+        self.name, self.patience = name, patience
         self.provider, self.model = name.split("/", 1)
         self.live = live
         self.file = recordings / f"{name.replace('/', '_')}.jsonl" if recordings else None
@@ -81,19 +84,23 @@ class ChatModel:
             },
         }
         problem = "no answer"
+        end = time.perf_counter() + self.patience
         for attempt in range(6):
             start = time.perf_counter()
+            if start >= end:
+                break
+            limit = min(90, end - start)
             try:
-                response = httpx.post(f"{base}/chat/completions", headers=headers, json=body, timeout=90)
+                response = httpx.post(f"{base}/chat/completions", headers=headers, json=body, timeout=limit)
             except httpx.TransportError as error:
                 problem = type(error).__name__
-                time.sleep(2 * (attempt + 1))
+                time.sleep(max(0, min(2 * (attempt + 1), end - time.perf_counter())))
                 continue
             if response.status_code == 429 or response.status_code >= 500:
                 problem = f"{response.status_code} {response.text[:200]}"
                 wait = _wanted_wait(response) or 5 * (attempt + 1)
-                if wait > 90:
-                    break  # the daily quota, waiting will not help
+                if wait > 90 or time.perf_counter() + wait > end:
+                    break  # the daily quota, or nobody will wait that long
                 time.sleep(wait)
                 continue
             if response.status_code >= 400:

@@ -1,5 +1,9 @@
 """The path from question to answer, with a scripted model instead of a real one."""
 
+import time
+
+import httpx
+import pytest
 from conftest import hit
 
 from foodcode.flow import Flow
@@ -89,6 +93,22 @@ def test_a_known_slip_travels_with_the_answer():
     assert "Editor's note" in model.prompts[0]
     assert a.status == "answered"
     assert "134 seconds, not 134 minutes" in a.notes[0]
+
+
+def test_a_person_does_not_wait_for_a_rate_limit(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    calls = []
+
+    def busy(url, **options):
+        calls.append(options["timeout"])
+        return httpx.Response(429, text='{"retryDelay": "41s"}')
+
+    monkeypatch.setattr("foodcode.llm.httpx.post", busy)
+    started = time.perf_counter()
+    with pytest.raises(RuntimeError, match="did not answer: 429"):
+        ChatModel("gemini/some-model", patience=20).ask([], {})
+    assert time.perf_counter() - started < 1
+    assert len(calls) == 1 and calls[0] <= 20
 
 
 def test_replies_are_recorded_and_replayed(tmp_path, monkeypatch):

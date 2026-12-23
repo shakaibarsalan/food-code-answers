@@ -49,7 +49,7 @@ async def lifespan(app: FastAPI):
     pool.open(wait=True, timeout=30)
     app.state.pool = pool
     app.state.embedder, app.state.reranker = Embedder(), Reranker()
-    app.state.model = ChatModel(MODEL)
+    app.state.model = ChatModel(MODEL, patience=20)
     yield
     pool.close()
 
