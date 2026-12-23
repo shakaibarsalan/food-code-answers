@@ -3,7 +3,7 @@
 .env
 data/pdf
 data/models
-evals
 tests
-web
+web/dist
+web/node_modules
 **/__pycache__

@@ -6,10 +6,12 @@ COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY foodcode ./foodcode
 RUN uv sync --frozen --no-dev --compile-bytecode
 COPY data ./data
+COPY evals ./evals
+COPY web ./web
 ENV PATH="/app/.venv/bin:$PATH"
 
-# The two models are part of the image, so a new container answers its first question without a download.
-RUN python -c "from foodcode.models import Embedder, Reranker; Embedder().question('a'); Reranker().scores('a', ['b'])"
+# The models, the vectors and the page are part of the image, so a container starts without downloading anything.
+RUN python -m web.build && python -c "from foodcode.models import Reranker; Reranker().scores('a', ['b'])"
 
 RUN useradd --system --home /app foodcode && chown -R foodcode data
 USER foodcode
