@@ -1,0 +1,20 @@
+[
+  {
+    "edition": "2026",
+    "section": "3-401.11",
+    "path": ["B", "1"],
+    "note": "The 2026 edition prints one table under the heading 'Time in Minutes'. The 2022 edition has two: minutes for 130°F to 145°F and seconds for 147°F to 158°F. The numbers are the same, so from 147°F (63.9°C) up, read them as seconds: 147°F for 134 seconds, not 134 minutes."
+  },
+  {
+    "edition": "2026",
+    "section": "4-501.114",
+    "path": ["B", "1"],
+    "note": "The 2026 edition prints '20° (68°F)'. The 2022 edition has 20°C (68°F)."
+  },
+  {
+    "edition": "2026",
+    "section": "8-304.11",
+    "path": ["G", "1"],
+    "note": "Words are missing in the 2026 edition. The 2022 edition reads: 'because the facilities and equipment constitute a public health hazard or nuisance'."
+  }
+]
