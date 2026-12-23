@@ -1,17 +1,9 @@
 """The last gate before an answer goes out."""
 
 import pytest
+from conftest import hit
 
-from foodcode import checks, passages
-from foodcode.search import Hit
-
-BY_ID = {p.id: p for p in passages.all_passages(["2026", "2022"])}
-
-
-def hit(passage_id):
-    p = BY_ID[passage_id]
-    return Hit(p.id, p.edition, p.section, p.title, p.group, p.labels, p.page, p.source, p.text, p.note, "")
-
+from foodcode import checks
 
 POULTRY = hit("2026/3-401.11(A)")
 HOLDING = hit("2026/3-501.16(A)")
