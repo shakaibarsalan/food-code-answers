@@ -9,7 +9,7 @@ import json
 import re
 from dataclasses import asdict, dataclass
 
-from .parse import Paragraph, Section
+from .rules import Paragraph, Section
 from .source import ROOT
 
 SECTIONS_DIR = ROOT / "data" / "sections"

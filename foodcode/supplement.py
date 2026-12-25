@@ -8,7 +8,7 @@ printed paragraphs replace or join the 2022 ones and everything else stays.
 import copy
 import re
 
-from .parse import NO_CHANGE, Paragraph, Section
+from .rules import NO_CHANGE, Paragraph, Section
 
 MARK = re.compile(r"\s*(\(\w\) – \(\w\) ?)?…?\s*NO CHANGE\s*…?\s*")
 ROMAN = ["i", "ii", "iii", "iv", "v", "vi"]

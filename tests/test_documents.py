@@ -5,7 +5,7 @@ import re
 import pytest
 
 from foodcode import passages, supplement
-from foodcode.parse import Paragraph, Section
+from foodcode.rules import Paragraph, Section
 
 EDITIONS = {name: {s.id: s for s in passages.load(name)} for name in passages.EDITIONS}
 

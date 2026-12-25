@@ -9,8 +9,8 @@ import re
 from functools import cache
 
 from .checks import RULE, _digits
-from .parse import Section
 from .passages import EDITIONS, load
+from .rules import Section
 
 UNSPELLED = {
     "can not": "cannot",

@@ -6,15 +6,15 @@ the plain text, where "3-501.16" at the start of a line may be a heading or half
 """
 
 import re
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 
 import pdfplumber
 
+from .rules import LABEL_TEXT, Paragraph, Section
 from .source import DOCUMENTS, download
 
 SECTION = re.compile(r"^(\d-\d{3,4}\.\d{2,3})\s+(\S.*)$")
 GROUP = re.compile(r"^(\d{1,2}-\d{1,4})\s+(\S.*)$")
-LABEL_TEXT = r"[A-Z]{1,2}|\d{1,2}|[a-z]|i{1,3}|iv|vi{0,3}"
 LABEL = re.compile(r"^\( ?([A-Z]{1,2}|\d{1,2}|[a-z]{1,4})\)\s*(?=[A-Z0-9*\"“‘<≥])")
 DEFINITION = re.compile(r"^[\"“](.+?)[\"”]\s+(?:\([A-Z]+\) )?(?:means|has the meaning|is the|includes)\b")
 PLAIN_TITLES = {"Food Safety Management System", "Reduced Oxygen Packaging"}  # printed without bold
@@ -22,7 +22,6 @@ PAGE_FURNITURE = re.compile(
     r"^(This page is intentionally left blank\.|FDA Food Code 20\d\d\b.*"
     r"|Supplement to the 2022 Food Code|\d{1,3}|Chapter \d - \d+)$"
 )
-NO_CHANGE = "NO CHANGE"
 
 # Defined terms are printed in small caps. These are the ones that are not ordinary lower-case words.
 ACRONYMS = {"HACCP", "CFR", "USDA", "FFDCA", "FIFRA", "WARNING", "CHANGE", "EPA", "FDA", "CIP"}
@@ -42,31 +41,6 @@ class Line:
     first_bold: bool = False
     some_bold: bool = False
     capital: bool = False  # the printed line starts with a capital letter
-
-
-@dataclass
-class Paragraph:
-    path: list[str]  # ["A", "2", "b"]; empty for the opening text of a section
-    text: str
-    page: int
-    caption: str = ""
-    capital: bool = True
-    source: str = ""  # the document it was printed in, when that is not the edition itself
-
-    @property
-    def label(self) -> str:
-        """As the Food Code writes it: (A)(2)(b), or the term itself for a definition."""
-        return "".join(f"({p})" if re.fullmatch(LABEL_TEXT, p) else f'"{p}"' for p in self.path)
-
-
-@dataclass
-class Section:
-    edition: str
-    id: str
-    title: str
-    group: str
-    page: int
-    paragraphs: list[Paragraph] = field(default_factory=list)
 
 
 def _lower(word: str) -> str:

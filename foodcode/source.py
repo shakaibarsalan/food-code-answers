@@ -1,6 +1,7 @@
 """The three FDA documents, where they live, and a checked download."""
 
 import hashlib
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -54,8 +55,11 @@ def download(name: str) -> Path:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(doc.url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            path.write_bytes(response.read())
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                path.write_bytes(response.read())
+        except urllib.error.HTTPError as error:
+            raise RuntimeError(f"{doc.url} answered {error.code}") from None
     found = hashlib.sha256(path.read_bytes()).hexdigest()
     if found != doc.sha256:
         raise ValueError(f"{path.name} is not the file this was built from (sha256 {found})")
