@@ -1,0 +1,99 @@
+{
+  "postgres ts_rank": {
+    "questions": 39,
+    "first": 0.179,
+    "top 3": 0.359,
+    "top 8": 0.641,
+    "mrr": 0.305,
+    "median ms": 2,
+    "missed": [
+      "q001",
+      "q011",
+      "q031",
+      "q050",
+      "q056",
+      "q064",
+      "q092",
+      "q095",
+      "q102",
+      "q104",
+      "q106",
+      "q107",
+      "q122",
+      "q125"
+    ]
+  },
+  "bm25": {
+    "questions": 39,
+    "first": 0.41,
+    "top 3": 0.615,
+    "top 8": 0.667,
+    "mrr": 0.523,
+    "median ms": 13,
+    "missed": [
+      "q001",
+      "q011",
+      "q023",
+      "q031",
+      "q049",
+      "q050",
+      "q084",
+      "q090",
+      "q092",
+      "q102",
+      "q104",
+      "q106",
+      "q107"
+    ]
+  },
+  "vectors": {
+    "questions": 39,
+    "first": 0.744,
+    "top 3": 0.872,
+    "top 8": 0.949,
+    "mrr": 0.814,
+    "median ms": 6,
+    "missed": [
+      "q011",
+      "q104"
+    ]
+  },
+  "vectors + bm25": {
+    "questions": 39,
+    "first": 0.59,
+    "top 3": 0.744,
+    "top 8": 0.897,
+    "mrr": 0.69,
+    "median ms": 20,
+    "missed": [
+      "q001",
+      "q049",
+      "q090",
+      "q104"
+    ]
+  },
+  "full search": {
+    "questions": 39,
+    "first": 0.769,
+    "top 3": 0.949,
+    "top 8": 0.949,
+    "mrr": 0.853,
+    "median ms": 665,
+    "missed": [
+      "q011",
+      "q104"
+    ]
+  },
+  "full search, plain chunks": {
+    "questions": 39,
+    "first": 0.615,
+    "top 3": 0.821,
+    "top 8": 0.949,
+    "mrr": 0.729,
+    "median ms": 434,
+    "missed": [
+      "q092",
+      "q104"
+    ]
+  }
+}
