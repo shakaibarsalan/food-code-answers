@@ -34,7 +34,10 @@ the question."""
 
 
 class RecordedSearch:
-    """Replays which passages were found, so that a graded run does not depend on the processor."""
+    """Replays which passages were found, so that a graded run does not depend on the processor.
+
+    A live run only searches for what is not recorded yet. Delete searches.json after changing the search.
+    """
 
     def __init__(self, live=None):
         self.live, self.file = live, RECORDINGS / "searches.json"
@@ -43,7 +46,7 @@ class RecordedSearch:
 
     def __call__(self, words: str, edition: str) -> list[Hit]:
         key = f"{edition}: {words}"
-        if self.live is not None:
+        if key not in self.known and self.live is not None:
             self.known[key] = [h.id for h in self.live(words, edition)]
         if key not in self.known:
             raise NotRecorded(f"no recorded search for {key!r}")
@@ -171,14 +174,14 @@ def main() -> None:
     for way in args.ways:
         graded = run(way, args.model, args.split, recorded, args.live)
         results[way] = summary(graded)
+        if args.live:
+            recorded.save()
         print(f"{way:12} {results[way]}")
         for q, a, g in graded:
             if args.show and g["result"] != "right":
                 cited = ", ".join(r["rule"] for r in a.rules)
                 print(f"   {q.id} {g['result']}: [{q.edition}] {q.question}\n      {a.text}")
                 print(f"      cited {cited or 'nothing'}, expected {q.rules} {q.facts} {a.problems or ''}")
-    if args.live:
-        recorded.save()
     if args.save:
         RESULTS.mkdir(exist_ok=True)
         name = args.model.split("/")[-1]
