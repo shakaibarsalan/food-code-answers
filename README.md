@@ -40,6 +40,8 @@ Most of the gain comes from the search, so I measured that separately. How often
 
 People say "chicken" and "fridge" where the Food Code says "poultry" and "refrigeration unit". That is why keyword search does badly here, and why adding it to the vectors on its own made them worse. Reading the merged list again with a reranker fixes that.
 
+These are from my machine. The checks measure the search again on GitHub's, where the compressed models round a little differently and the full search gets 58%, 73% and 88%.
+
 ## What happens to a question
 
 1. **Find.** Vector search and BM25 each suggest rules from the chosen edition, and a small cross-encoder sorts the best 30. The passages follow the document: a paragraph stays with its section title, its parent sentence and its table.
