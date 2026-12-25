@@ -22,7 +22,7 @@
 {"id": "q022", "split": "test", "edition": "2026", "question": "Can I make Caesar dressing with raw eggs?", "rules": ["3-302.13"], "facts": [], "yes": null}
 {"id": "q023", "split": "dev", "edition": "2022", "question": "what temperature should the truck be at when shell eggs are delivered", "rules": ["3-202.11(C)"], "facts": [["45"]], "yes": null}
 {"id": "q024", "split": "test", "edition": "2026", "question": "Can I use a badly dented can of tomatoes?", "rules": ["3-202.15"], "facts": [], "yes": null}
-{"id": "q025", "split": "test", "edition": "2026", "question": "How long do I keep the tags from oyster bags?", "rules": ["3-203.12(B)"], "facts": [["90"]], "yes": null}
+{"id": "q025", "split": "test", "edition": "2026", "question": "How long do I keep the tags from oyster bags?", "rules": ["3-203.12(C)"], "facts": [["90"]], "yes": null}
 {"id": "q026", "split": "test", "edition": "2026", "question": "My aunt makes pickles at home, can I sell them in my restaurant?", "rules": ["3-201.11(B)", "3-201.12"], "facts": [], "yes": false}
 {"id": "q027", "split": "test", "edition": "2022", "question": "a guy offered me mushrooms he picked in the woods. ok to buy?", "rules": ["3-201.16"], "facts": [], "yes": false}
 {"id": "q028", "split": "test", "edition": "2026", "question": "A customer shot a deer and wants us to serve it. Can we?", "rules": ["3-201.17"], "facts": [], "yes": false}
@@ -120,7 +120,7 @@
 {"id": "q120", "split": "dev", "edition": "2022", "question": "Does the men's restroom need a covered trash can?", "rules": ["5-501.17"], "facts": [["female", "women"]], "yes": false}
 {"id": "q121", "split": "dev", "edition": "2026", "question": "Does the men's restroom need a covered trash can?", "rules": ["5-501.17"], "facts": [["covered"]], "yes": true}
 {"id": "q122", "split": "dev", "edition": "2022-amended", "question": "Do I need a written food safety management system?", "rules": ["8-201.15"], "facts": [["written"], ["4 years", "four years"]], "yes": true}
-{"id": "q123", "split": "test", "edition": "2026", "question": "how deep can the pan be when I cool rice in the fridge uncovered", "rules": ["3-501.15(A)"], "facts": [["2 inches", "two inches"]], "yes": null}
+{"id": "q123", "split": "test", "edition": "2026", "question": "how deep can the pan be when I cool rice in the fridge uncovered", "rules": ["3-501.15(C)"], "facts": [["2 inches", "two inches"]], "yes": null}
 {"id": "q124", "split": "test", "edition": "2026", "question": "Do I need a written policy about sick employees?", "rules": ["2-501.11"], "facts": [["written"]], "yes": true}
 {"id": "q125", "split": "dev", "edition": "2022-amended", "question": "What is disinfectant for, and when do we have to use it instead of sanitizer?", "rules": ["4-1001.11", "4-1002.11", "1-201.10\"Disinfection\""], "facts": [], "yes": null}
 {"id": "q126", "split": "dev", "edition": "2022-amended", "question": "how long after finishing antibiotics can someone with shigella be tested to come back", "rules": ["2-201.13(E)"], "facts": [["48"]], "yes": null}

@@ -5,6 +5,8 @@ import pytest
 from evals.answers import grade, says
 from evals.questions import Question, load, matches
 from foodcode import passages
+from foodcode.checks import _digits
+from foodcode.editions import paragraph
 from foodcode.flow import Answer
 
 
@@ -75,3 +77,12 @@ def test_every_expected_rule_and_number_is_in_that_edition():
             text += " ".join(f"{p.text} {p.note}" for p in holding).lower()
         for options in q.facts:
             assert any(o.lower() in text for o in options), (q.id, options)
+
+
+def test_expected_facts_are_in_the_expected_rules():
+    for q in load():
+        rules = [paragraph(q.edition, rule) for rule in q.rules]
+        assert all(rules), f"{q.id}: a rule that {q.edition} does not have"
+        for options in q.facts:
+            wanted = [_digits(fact + " ").strip() for fact in options]
+            assert any(says(fact, _digits(rule).lower()) for fact in wanted for rule in rules), q.id
