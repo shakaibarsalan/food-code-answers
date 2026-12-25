@@ -1,0 +1,32 @@
+{
+  "full": {
+    "questions": 89,
+    "right": 80,
+    "right, but another rule cited": 4,
+    "gave up": 3,
+    "wrong": 2,
+    "not in the Code": 12,
+    "said so": 12,
+    "made up": 0
+  },
+  "one pass": {
+    "questions": 89,
+    "right": 77,
+    "right, but another rule cited": 4,
+    "gave up": 6,
+    "wrong": 2,
+    "not in the Code": 12,
+    "said so": 12,
+    "made up": 0
+  },
+  "from memory": {
+    "questions": 89,
+    "right": 54,
+    "right, but another rule cited": 20,
+    "gave up": 1,
+    "wrong": 14,
+    "not in the Code": 12,
+    "said so": 12,
+    "made up": 0
+  }
+}
