@@ -26,7 +26,7 @@ EXAMPLES = [
     "Can staff wear two pairs of gloves and just change the outer one?",
     "Does the men's restroom need a covered trash can?",
     "Can customers bring pet dogs onto our patio?",
-    "Can I use a badly dented can of tomatoes?",
+    "How high off the floor does food need to be stored?",
     "How much does a restaurant permit cost?",
 ]
 
@@ -96,6 +96,7 @@ def main() -> None:
                 "rules": [r["rule"] for r in a.rules],
                 "notes": a.notes,
                 "result": graded["result"],
+                "tuned": q.split == "dev",
                 "example": order.get(q.question),
             }
         )

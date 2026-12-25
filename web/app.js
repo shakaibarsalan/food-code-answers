@@ -69,10 +69,10 @@ async function ask(question) {
   $("asked").dataset.question = question;
   $("rules").replaceChildren();
   $("answer").replaceChildren(el("p", { className: "kind", textContent: "Looking..." }));
-  $("reply").scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+  $("reply").scrollIntoView({ block: innerWidth < 700 ? "start" : "nearest", behavior: calm() ? "auto" : "smooth" });
   try {
     const recorded = answers.find((a) => plain(a.question) === plain(question) && a.edition === chosen);
-    if (recorded) await showAnswer(recorded, chosen, mine, `Recorded answer from ${model}, checked against the rule below.`);
+    if (recorded) await showAnswer(recorded, chosen, mine, about(recorded));
     else if (server) await askServer(question, chosen, mine);
     else await showClosest(question, chosen, mine);
   } catch (error) {
@@ -82,6 +82,12 @@ async function ask(question) {
       el("p", { className: "kind", textContent: "The search could not load. Check the connection and try again." }),
     );
   }
+}
+
+function about(recorded) {
+  if (recorded.result === "right") return `Recorded answer from ${model}. It passed the test below.`;
+  const why = { wrong: "wrong", "gave up": "a miss, because the Food Code does cover this" }[recorded.result];
+  return `Recorded answer from ${model}. The test below marks it as ${why ?? "right, but citing another rule than expected"}.`;
 }
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -288,9 +294,12 @@ const LABELS = {
 
 function results() {
   const count = (kind) => answers.filter((a) => a.result === kind).length;
+  const fresh = answers.filter((a) => !a.tuned);
+  const passed = fresh.filter((a) => a.result === "right").length;
   $("score").textContent =
     `The project comes with ${answers.length} test questions. Code marks the answers, not another model: the number ` +
-    `or the yes or no has to be right, and so does the rule cited. ${count("right")} of ${answers.length} pass. ` +
+    `or the yes or no has to be right, and so does the rule cited. ${count("right")} of ${answers.length} pass, ` +
+    `and ${passed} of the ${fresh.length} I kept aside until the end. ` +
     "Here is every one, including the misses.";
   const kinds = ["all", ...Object.keys(LABELS).filter((kind) => count(kind))];
   for (const kind of kinds) {
