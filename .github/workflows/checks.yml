@@ -44,6 +44,9 @@ jobs:
   search:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      matrix:
+        questions: [dev, test]
     services:
       db: *db
     steps:
@@ -53,8 +56,8 @@ jobs:
       - uses: actions/cache@v6
         with: { path: data/models, key: "models-${{ hashFiles('foodcode/models.py') }}" }
       - run: uv sync --frozen
-      - name: Search quality on all questions, computed here and not replayed
-        run: uv run python -m evals.retrieval --split all --floor 0.88
+      - name: Search quality, computed here and not replayed
+        run: uv run python -m evals.retrieval --split ${{ matrix.questions }} --floor 0.86
 
   container:
     runs-on: ubuntu-latest

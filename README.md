@@ -77,7 +77,7 @@ uv run python -m evals.retrieval --split test
 
 ## What is recorded, and what I have not tested
 
-- The live page is static. The search runs in your browser with the same embedding model, but without BM25 and the reranker. No language model runs there: the test questions show recorded answers, and your own questions get the closest rules.
+- The live page is static. The search runs in your browser with the same embedding model, but without BM25 and the reranker. No language model runs there: the test questions show recorded answers, and your own questions get the three closest rules. The right one is among those three for 77% of the 128 questions.
 - The API has run on my machine and in the container that the checks start on GitHub. It is not deployed anywhere, and nobody has used it in a real kitchen.
 - The replies were recorded from Gemini's free tier in December 2026. The checks on GitHub replay them and mark them again. A new run can come out slightly different.
 - It covers chapters 1 to 8, which are the rules themselves. The annexes are not included.
